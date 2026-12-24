@@ -19,22 +19,14 @@ Each row is a reading from 5 sensors (`X1`–`X5`) at a point in time. The label
 ## Metrics
 F1 on the anomaly class, precision, recall, PR-AUC and ROC-AUC. PR-AUC and F1 are used for ranking because ROC-AUC looks flattering when normal rows dominate.
 
-## Results
-> Add your own results here after running the notebook. Paste the table from section 14 (`model_comparison.csv`) and the walk-forward summary from section 12.
+
 
 ## Limitations and next steps
 - The threshold maximises F1; a real deployment should use the actual cost of a missed anomaly versus a false alarm.
 - Add probability calibration and drift monitoring (for example PSI) before production use.
 - Try unsupervised baselines (Isolation Forest, autoencoder) for settings where labels are scarce.
 
-## How to run
-```bash
-git clone https://github.com/Poo1110/anomaly-detection-energy-plant.git
-cd anomaly-detection-energy-plant
-pip install -r requirements.txt
-# put train.csv and test.csv in the data/ folder (not included, see below)
-jupyter notebook anomaly_detection_energy_plant.ipynb
-```
+
 The full run (nine models plus tuning) takes a while on 1.6M rows. Lower `N_ITER` in section 11 or sample the data to speed it up.
 
 ## Data
